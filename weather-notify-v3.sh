@@ -214,9 +214,12 @@ import sys
 try:
     data = json.load(sys.stdin)
 
+    # 获取实际数据（wttr.in API 返回的数据在 'data' 键下）
+    actual_data = data.get('data', {})
+
     # 获取明天的天气
-    if len(data.get('weather', [])) > 1:
-        tomorrow = data['weather'][1]
+    if len(actual_data.get('weather', [])) > 1:
+        tomorrow = actual_data['weather'][1]
         date = tomorrow.get('date', 'N/A')
 
         # 获取温度
